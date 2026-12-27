@@ -1,118 +1,58 @@
 
-let products = [];
-let cart = [];
+function showPage(pageId) {
 
-function addProduct() {
+    // Hide all pages
+    const pages = document.querySelectorAll(".page");
 
-    let name = document.getElementById("name").value;
-    let price = Number(document.getElementById("price").value);
-    let photo = document.getElementById("photo").files[0];
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
 
-    if (!name || price <= 0 || !photo) {
-        alert("Please enter all product details!");
-        return;
+    // Remove active status from navigation
+    const links = document.querySelectorAll(".nav-link");
+
+    links.forEach(link => {
+        link.classList.remove("active");
+    });
+
+    // Show selected page
+    document.getElementById(pageId).classList.add("active");
+
+    // Highlight selected navigation
+    const selectedLink = document.querySelector(
+        `[data-page="${pageId}"]`
+    );
+
+    if (selectedLink) {
+        selectedLink.classList.add("active");
     }
 
-    let reader = new FileReader();
-
-    reader.onload = function() {
-
-        let product = {
-            id: Date.now(),
-            name: name,
-            price: price,
-            image: reader.result
-        };
-
-        products.push(product);
-
-        displayProducts();
-
-        document.getElementById("name").value = "";
-        document.getElementById("price").value = "";
-        document.getElementById("photo").value = "";
+    // Update page title
+    const titles = {
+        "dashboard": "Vestige Dashboard",
+        "pv-left": "PV Left",
+        "extra-stock": "Extra Stock",
+        "dynamic-bill": "Dynamic Bill"
     };
 
-    reader.readAsDataURL(photo);
+    document.getElementById("page-title").textContent =
+        titles[pageId];
 }
 
-function displayProducts() {
 
-    let output = document.getElementById("products");
+// Sidebar click events
+const navLinks = document.querySelectorAll(".nav-link");
 
-    output.innerHTML = "";
+navLinks.forEach(link => {
 
-    products.forEach(product => {
+    link.addEventListener("click", function(event) {
 
-        output.innerHTML += `
-            <div class="product">
-                <img src="${product.image}">
-                <h3>${product.name}</h3>
-                <p>₹${product.price}</p>
-                <button onclick="addToCart(${product.id})">
-                    Add to Cart
-                </button>
-            </div>
-        `;
-    });
-}
+        event.preventDefault();
 
-function addToCart(id) {
+        const pageId = this.dataset.page;
 
-    let item = cart.find(p => p.id === id);
+        showPage(pageId);
 
-    if (item) {
-        item.quantity++;
-    } else {
-        let product = products.find(p => p.id === id);
-
-        cart.push({
-            ...product,
-            quantity: 1
-        });
-    }
-
-    displayCart();
-}
-
-function changeQuantity(id, amount) {
-
-    let item = cart.find(p => p.id === id);
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-        cart = cart.filter(p => p.id !== id);
-    }
-
-    displayCart();
-}
-
-function displayCart() {
-
-    let output = document.getElementById("cart");
-    let total = 0;
-
-    output.innerHTML = "";
-
-    cart.forEach(item => {
-
-        total += item.price * item.quantity;
-
-        output.innerHTML += `
-            <div class="cart-item">
-                <span>${item.name} - ₹${item.price}</span>
-
-                <div>
-                    <button onclick="changeQuantity(${item.id}, -1)">-</button>
-
-                    ${item.quantity}
-
-                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
-                </div>
-            </div>
-        `;
     });
 
-    document.getElementById("total").innerText = total;
-}
+});

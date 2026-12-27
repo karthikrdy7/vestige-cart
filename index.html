@@ -1,34 +1,151 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Shopping Cart</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestige Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>My Shopping Store</h1>
+    <div class="container">
 
-    <div class="form">
-        <h2>Add New Product</h2>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <input type="text" id="name" placeholder="Product Name">
+            <div class="logo">
+                <h2>Vestige<span>Cart</span></h2>
+            </div>
 
-        <input type="number" id="price" placeholder="Product Price">
+            <p class="menu-title">MAIN MENU</p>
 
-        <input type="file" id="photo" accept="image/*">
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
 
-        <button onclick="addProduct()">Add Product</button>
+                <a href="#" class="nav-link" data-page="pv-left">
+                    <span>◫</span> PV Left
+                </a>
+
+                <a href="#" class="nav-link" data-page="extra-stock">
+                    <span>▤</span> Extra Stock
+                </a>
+
+                <a href="#" class="nav-link" data-page="dynamic-bill">
+                    <span>▧</span> Dynamic Bill
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Stock Management</p>
+                <small>Version 1.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="page-title">Dashboard</h2>
+                    <p>Welcome to your management system</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">A</div>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section id="dashboard" class="page active">
+
+                <div class="welcome">
+                    <h2>Welcome Back, Admin!</h2>
+                    <p>Here's your stock management overview.</p>
+                </div>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <div class="card-icon green">▦</div>
+                        <p>PV Left</p>
+                        <h2>--</h2>
+                        <small>Details coming soon</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon blue">▤</div>
+                        <p>Extra Stock</p>
+                        <h2>--</h2>
+                        <small>Stock overview coming soon</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon orange">▧</div>
+                        <p>Dynamic Bill</p>
+                        <h2>--</h2>
+                        <small>Billing overview coming soon</small>
+                    </div>
+
+                </div>
+
+                <div class="bottom-section">
+
+                    <div class="info-box">
+                        <h3>Quick Access</h3>
+                        <p>Choose a section to manage your business.</p>
+
+                        <button onclick="showPage('pv-left')">
+                            PV Left
+                        </button>
+
+                        <button onclick="showPage('extra-stock')">
+                            Extra Stock
+                        </button>
+
+                        <button onclick="showPage('dynamic-bill')">
+                            Dynamic Bill
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PV LEFT PAGE -->
+            <section id="pv-left" class="page">
+                <h2>PV Left</h2>
+                <p>PV Left section will be developed later.</p>
+            </section>
+
+
+            <!-- EXTRA STOCK PAGE -->
+            <section id="extra-stock" class="page">
+                <h2>Extra Stock</h2>
+                <p>Manage your extra stock here.</p>
+            </section>
+
+
+            <!-- DYNAMIC BILL PAGE -->
+            <section id="dynamic-bill" class="page">
+                <h2>Dynamic Bill</h2>
+                <p>Create and manage your bills here.</p>
+            </section>
+
+        </main>
+
     </div>
 
-    <h2>Available Products</h2>
-    <div id="products" class="products"></div>
-
-    <h2>My Shopping Cart</h2>
-    <div id="cart"></div>
-
-    <h3>Total: ₹<span id="total">0</span></h3>
-
     <script src="script.js"></script>
+
 </body>
 </html>
