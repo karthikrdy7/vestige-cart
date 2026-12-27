@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PV Left</title>
+
+    <link rel="stylesheet" href="pv-left.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Vestige<span>Cart</span></h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="index.html" class="nav-link">
+                    ▦ Dashboard
+                </a>
+
+                <a href="pv-left.html" class="nav-link active">
+                    ◫ PV Left
+                </a>
+
+                <a href="index.html" class="nav-link">
+                    ▤ Extra Stock
+                </a>
+
+                <a href="index.html" class="nav-link">
+                    ▧ Dynamic Bill
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Stock Management
+                <small>Version 1.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>PV Left</h2>
+                    <p>Manage your PV balances and reset cycles.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">A</div>
+                    Admin
+                </div>
+            </header>
+
+
+            <!-- CYCLE CARDS -->
+            <section class="cycle-container">
+
+                <!-- CYCLE A -->
+                <div class="cycle-card">
+
+                    <div class="cycle-header">
+                        <div>
+                            <span class="cycle-label">CYCLE A</span>
+                            <h2>2nd - 14th</h2>
+                        </div>
+
+                        <span class="status" id="statusA">
+                            Active
+                        </span>
+                    </div>
+
+                    <p class="description">
+                        Short PV cycle
+                    </p>
+
+                    <div class="balance">
+                        <p>Current PV Balance</p>
+                        <h1 id="balanceA">0</h1>
+                    </div>
+
+                    <div class="input-section">
+                        <label>Update PV Balance</label>
+
+                        <input
+                            type="number"
+                            id="inputA"
+                            min="0"
+                            step="any"
+                            placeholder="Enter PV amount"
+                        >
+
+                        <button id="saveA">
+                            Save Balance
+                        </button>
+                    </div>
+
+                    <p class="reset-info" id="resetA">
+                        Resets on 15th
+                    </p>
+
+                </div>
+
+
+                <!-- CYCLE B -->
+                <div class="cycle-card">
+
+                    <div class="cycle-header">
+                        <div>
+                            <span class="cycle-label">CYCLE B</span>
+                            <h2>2nd - 30th/31st</h2>
+                        </div>
+
+                        <span class="status" id="statusB">
+                            Active
+                        </span>
+                    </div>
+
+                    <p class="description">
+                        Monthly PV cycle
+                    </p>
+
+                    <div class="balance">
+                        <p>Current PV Balance</p>
+                        <h1 id="balanceB">0</h1>
+                    </div>
+
+                    <div class="input-section">
+                        <label>Update PV Balance</label>
+
+                        <input
+                            type="number"
+                            id="inputB"
+                            min="0"
+                            step="any"
+                            placeholder="Enter PV amount"
+                        >
+
+                        <button id="saveB">
+                            Save Balance
+                        </button>
+                    </div>
+
+                    <p class="reset-info" id="resetB">
+                        Resets on 1st of next month
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+            <section class="history-section">
+
+                <h2>Previous Cycle History</h2>
+
+                <p>
+                    Previously completed cycles are preserved here.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cycle</th>
+                                <th>Period</th>
+                                <th>Previous Balance</th>
+                                <th>Reset Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyBody">
+                            <tr>
+                                <td colspan="4">No history available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="pv-left.js"></script>
+
+</body>
+</html>

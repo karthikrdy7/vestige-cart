@@ -18,6 +18,10 @@ function showPage(pageId) {
     // Show selected page
     document.getElementById(pageId).classList.add("active");
 
+    function toggleMenu() {
+    document.querySelector(".sidebar").classList.toggle("active");
+}
+
     // Highlight selected navigation
     const selectedLink = document.querySelector(
         `[data-page="${pageId}"]`

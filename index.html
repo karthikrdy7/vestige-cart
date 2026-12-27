@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+
+    <title>VestigeCart - Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,21 +24,23 @@
             <p class="menu-title">MAIN MENU</p>
 
             <nav>
-                <a href="#" class="nav-link active" data-page="dashboard">
+
+                <a href="index.html" class="nav-link active">
                     <span>▦</span> Dashboard
                 </a>
 
-                <a href="#" class="nav-link" data-page="pv-left">
+                <a href="pv-left.html" class="nav-link">
                     <span>◫</span> PV Left
                 </a>
 
-                <a href="#" class="nav-link" data-page="extra-stock">
+                <a href="#" class="nav-link">
                     <span>▤</span> Extra Stock
                 </a>
 
-                <a href="#" class="nav-link" data-page="dynamic-bill">
+                <a href="#" class="nav-link">
                     <span>▧</span> Dynamic Bill
                 </a>
+
             </nav>
 
             <div class="sidebar-footer">
@@ -52,20 +55,26 @@
         <main class="main-content">
 
             <header class="topbar">
-                <div>
-                    <h2 id="page-title">Dashboard</h2>
-                    <p>Welcome to your management system</p>
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Welcome to your management system</p>
+                    </div>
                 </div>
 
                 <div class="profile">
                     <div class="profile-icon">A</div>
                     <span>Admin</span>
                 </div>
+
             </header>
 
 
-            <!-- DASHBOARD PAGE -->
-            <section id="dashboard" class="page active">
+            <!-- DASHBOARD -->
+            <section class="page active">
 
                 <div class="welcome">
                     <h2>Welcome Back, Admin!</h2>
@@ -103,49 +112,28 @@
                         <h3>Quick Access</h3>
                         <p>Choose a section to manage your business.</p>
 
-                        <button onclick="showPage('pv-left')">
+                        <button onclick="window.location.href='pv-left.html'">
                             PV Left
                         </button>
 
-                        <button onclick="showPage('extra-stock')">
+                        <button>
                             Extra Stock
                         </button>
 
-                        <button onclick="showPage('dynamic-bill')">
+                        <button>
                             Dynamic Bill
                         </button>
+
                     </div>
 
                 </div>
 
             </section>
 
-
-            <!-- PV LEFT PAGE -->
-            <section id="pv-left" class="page">
-                <h2>PV Left</h2>
-                <p>PV Left section will be developed later.</p>
-            </section>
-
-
-            <!-- EXTRA STOCK PAGE -->
-            <section id="extra-stock" class="page">
-                <h2>Extra Stock</h2>
-                <p>Manage your extra stock here.</p>
-            </section>
-
-
-            <!-- DYNAMIC BILL PAGE -->
-            <section id="dynamic-bill" class="page">
-                <h2>Dynamic Bill</h2>
-                <p>Create and manage your bills here.</p>
-            </section>
-
         </main>
 
     </div>
 
-    <script src="script.js"></script>
-
 </body>
+
 </html>
