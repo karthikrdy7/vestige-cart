@@ -15,7 +15,7 @@
     <div class="container">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
 
             <div class="logo">
                 <h2>Vestige<span>Cart</span></h2>
@@ -57,7 +57,13 @@
             <header class="topbar">
 
                 <div class="topbar-left">
-                    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                    <button
+                        class="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >☰</button>
 
                     <div>
                         <h2>Dashboard</h2>
@@ -133,7 +139,7 @@
         </main>
 
     </div>
-
+<script src="script.js"></script>
 </body>
 
 </html>

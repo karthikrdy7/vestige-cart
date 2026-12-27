@@ -1,62 +1,32 @@
 
-function showPage(pageId) {
+// Open and close mobile sidebar
+function toggleMenu() {
+    const sidebar = document.querySelector(".sidebar");
 
-    // Hide all pages
-    const pages = document.querySelectorAll(".page");
-
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
-
-    // Remove active status from navigation
-    const links = document.querySelectorAll(".nav-link");
-
-    links.forEach(link => {
-        link.classList.remove("active");
-    });
-
-    // Show selected page
-    document.getElementById(pageId).classList.add("active");
-
-    function toggleMenu() {
-    document.querySelector(".sidebar").classList.toggle("active");
+    if (sidebar) {
+        const isOpen = sidebar.classList.toggle("active");
+        document.querySelector(".menu-toggle")?.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    }
 }
 
-    // Highlight selected navigation
-    const selectedLink = document.querySelector(
-        `[data-page="${pageId}"]`
-    );
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.querySelector(".sidebar");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menuLinks = document.querySelectorAll(".nav-link");
 
-    if (selectedLink) {
-        selectedLink.classList.add("active");
+    if (menuToggle) {
+        menuToggle.addEventListener("click", toggleMenu);
     }
 
-    // Update page title
-    const titles = {
-        "dashboard": "Vestige Dashboard",
-        "pv-left": "PV Left",
-        "extra-stock": "Extra Stock",
-        "dynamic-bill": "Dynamic Bill"
-    };
-
-    document.getElementById("page-title").textContent =
-        titles[pageId];
-}
-
-
-// Sidebar click events
-const navLinks = document.querySelectorAll(".nav-link");
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", function(event) {
-
-        event.preventDefault();
-
-        const pageId = this.dataset.page;
-
-        showPage(pageId);
-
+    menuLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            if (sidebar) {
+                sidebar.classList.remove("active");
+                menuToggle?.setAttribute("aria-expanded", "false");
+            }
+        });
     });
-
 });

@@ -262,29 +262,6 @@ button:hover {
 
 @media (max-width: 600px) {
 
-    .container {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .logo {
-        margin-bottom: 15px;
-    }
-
-    nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .nav-link {
-        padding: 10px;
-        font-size: 13px;
-    }
-
     .sidebar-footer {
         display: none;
     }
@@ -295,10 +272,6 @@ button:hover {
 
     .cards {
         grid-template-columns: 1fr;
-    }
-
-    .topbar {
-        gap: 10px;
     }
 }
 
@@ -372,13 +345,22 @@ button:hover {
 }
 
 
-/* Mobile menu button */
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
 .menu-toggle {
     display: none;
     background: #17231e;
     color: white;
     border: none;
+    width: auto;
+    min-height: 44px;
     padding: 10px 14px;
+    margin: 0;
     border-radius: 6px;
     font-size: 22px;
     cursor: pointer;
@@ -387,5 +369,9 @@ button:hover {
 @media (max-width: 768px) {
     .menu-toggle {
         display: block;
+    }
+
+    .topbar {
+        gap: 10px;
     }
 }

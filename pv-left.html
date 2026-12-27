@@ -16,7 +16,7 @@
     <div class="container">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
 
             <div class="logo">
                 <h2>Vestige<span>Cart</span></h2>
@@ -56,9 +56,19 @@
         <main class="main-content">
 
             <header class="topbar">
-                <div>
-                    <h2>PV Left</h2>
-                    <p>Manage your PV balances and reset cycles.</p>
+                <div class="topbar-left">
+                    <button
+                        class="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >☰</button>
+
+                    <div>
+                        <h2>PV Left</h2>
+                        <p>Manage your PV balances and reset cycles.</p>
+                    </div>
                 </div>
 
                 <div class="profile">
@@ -202,6 +212,7 @@
     </div>
 
     <script src="pv-left.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
