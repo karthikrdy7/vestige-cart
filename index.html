@@ -1,145 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e2a3a" />
     <title>VestigeCart - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">Vestige<span>Cart</span></div>
 
-    <link rel="stylesheet" href="style.css">
-</head>
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-label">MAIN MENU</p>
+        <button class="nav-item active" type="button" data-page="Dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+          </span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-page="PV Left">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm2 2v10h14V7H5Zm2 2h3v6H7V9Zm5 0h3v6h-3V9Z"/></svg>
+          </span>
+          <span>PV Left</span>
+        </button>
+        <button class="nav-item" type="button" data-page="Extra Stock">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4V5Zm2 5h12v9H6v-9Zm2 2v5h8v-5H8Z"/></svg>
+          </span>
+          <span>Extra Stock</span>
+        </button>
+        <button class="nav-item" type="button" data-page="Dynamic Bill">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 2h6v2H9V7Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+          </span>
+          <span>Dynamic Bill</span>
+        </button>
+      </nav>
 
-<body>
+      <div class="sidebar-footer">
+        <strong>Stock Management</strong>
+        <span>Version 1.0</span>
+      </div>
+    </aside>
 
-    <div class="container">
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>Welcome to your management system</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">A</div>
+          <strong>Admin</strong>
+        </div>
+      </header>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
+      <section class="content">
+        <div id="dashboardView">
+          <div class="welcome-banner">
+          <h2>Welcome Back, Admin!</h2>
+          <p>Here's your stock management overview.</p>
+          </div>
 
-            <div class="logo">
-                <h2>Vestige<span>Cart</span></h2>
+          <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm2 2v10h14V7H5Zm2 2h2v6H7V9Zm4 0h2v6h-2V9Zm4 0h2v6h-2V9Z"/></svg>
             </div>
-
-            <p class="menu-title">MAIN MENU</p>
-
-            <nav>
-
-                <a href="index.html" class="nav-link active">
-                    <span>▦</span> Dashboard
-                </a>
-
-                <a href="pv-left.html" class="nav-link">
-                    <span>◫</span> PV Left
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>▤</span> Extra Stock
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>▧</span> Dynamic Bill
-                </a>
-                
-            </nav>
-
-            <div class="sidebar-footer">
-                <p>Stock Management</p>
-                <small>Version 1.0</small>
+            <h3>PV Left</h3>
+            <div class="stat-value">--</div>
+            <p>Details coming soon</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm2 2v10h12V7H6Zm2 2h8v2H8V9Zm0 4h8v2H8v-2Z"/></svg>
             </div>
+            <h3>Extra Stock</h3>
+            <div class="stat-value">--</div>
+            <p>Stock overview coming soon</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 2h6v2H9V7Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+            </div>
+            <h3>Dynamic Bill</h3>
+            <div class="stat-value">--</div>
+            <p>Billing overview coming soon</p>
+          </article>
+          </div>
 
-        </aside>
+          <section class="quick-access">
+            <h2>Quick Access</h2>
+            <p>Choose a section to manage your business.</p>
+            <div class="quick-actions">
+              <button type="button" data-page="PV Left">PV Left</button>
+              <button type="button" data-page="Extra Stock">Extra Stock</button>
+              <button type="button" data-page="Dynamic Bill">Dynamic Bill</button>
+            </div>
+          </section>
+        </div>
 
+        <div id="dynamicBillView" class="dynamic-bill-view" hidden>
+          <div class="notepad-toolbar">
+            <div id="notepadTabs" class="notepad-tabs" role="tablist" aria-label="Dynamic bill notebooks"></div>
+            <button id="addNotepad" class="add-notepad" type="button" aria-label="Add new notepad">+</button>
+          </div>
+          <div class="notepad-title-row">
+            <input id="notepadTitle" class="notepad-title" type="text" aria-label="Notepad title" />
+            <button id="deleteNotepad" class="delete-notepad" type="button">Delete pad</button>
+          </div>
+          <div class="notepad-wrap">
+            <textarea id="billNotes" class="bill-notepad" aria-label="Dynamic bill notes" spellcheck="true"></textarea>
+          </div>
+        </div>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+        <div id="extraStockView" class="extra-stock-view" hidden>
+          <section class="add-stock-card">
+            <div>
+              <h2>Add Extra Stock Item</h2>
+              <p>Add a name and image, then manage its count.</p>
+            </div>
+            <form id="addStockForm" class="add-stock-form">
+              <label class="stock-name-field">
+                <span>Item name</span>
+                <input id="stockName" type="text" placeholder="Enter item name" required />
+              </label>
+              <label class="stock-image-field">
+                <span>Item image</span>
+                <input id="stockImage" type="file" accept="image/*" />
+              </label>
+              <button type="submit">Add Item</button>
+            </form>
+          </section>
 
-            <header class="topbar">
+          <div id="stockGrid" class="stock-grid"></div>
+          <div id="stockEmpty" class="stock-empty">
+            <div class="stock-empty-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm2 2v10h12V7H6Zm2 2h8v2H8V9Zm0 4h5v2H8v-2Z"/></svg>
+            </div>
+            <h3>No stock items yet</h3>
+            <p>Add your first extra stock item above.</p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-                <div class="topbar-left">
-                    <button
-                        class="menu-toggle"
-                        type="button"
-                        aria-label="Toggle navigation menu"
-                        aria-controls="sidebar"
-                        aria-expanded="false"
-                    >☰</button>
-
-                    <div>
-                        <h2>Dashboard</h2>
-                        <p>Welcome to your management system</p>
-                    </div>
-                </div>
-
-                <div class="profile">
-                    <div class="profile-icon">A</div>
-                    <span>Admin</span>
-                </div>
-
-            </header>
-
-
-            <!-- DASHBOARD -->
-            <section class="page active">
-
-                <div class="welcome">
-                    <h2>Welcome Back, Admin!</h2>
-                    <p>Here's your stock management overview.</p>
-                </div>
-
-                <div class="cards">
-
-                    <div class="card">
-                        <div class="card-icon green">▦</div>
-                        <p>PV Left</p>
-                        <h2>--</h2>
-                        <small>Details coming soon</small>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon blue">▤</div>
-                        <p>Extra Stock</p>
-                        <h2>--</h2>
-                        <small>Stock overview coming soon</small>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon orange">▧</div>
-                        <p>Dynamic Bill</p>
-                        <h2>--</h2>
-                        <small>Billing overview coming soon</small>
-                    </div>
-
-                </div>
-
-                <div class="bottom-section">
-
-                    <div class="info-box">
-                        <h3>Quick Access</h3>
-                        <p>Choose a section to manage your business.</p>
-
-                        <button onclick="window.location.href='pv-left.html'">
-                            PV Left
-                        </button>
-
-                        <button>
-                            Extra Stock
-                        </button>
-
-                        <button>
-                            Dynamic Bill
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-<script src="script.js"></script>
-</body>
-
+    <div class="overlay" id="overlay"></div>
+    <script src="./script.js"></script>
+  </body>
 </html>
