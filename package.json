@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "mongodb": "^8.0.0"
+    "@supabase/supabase-js": "^2.121.0"
   },
   "scripts": {
-    "start": "python3 -m http.server 4173",
-    "dev": "python3 -m http.server 4173"
+    "start": "vite --host 0.0.0.0 --port 4173",
+    "dev": "vite --host 0.0.0.0 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }
