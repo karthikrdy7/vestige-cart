@@ -344,6 +344,12 @@ button {
   min-height: calc(100vh - 133px);
 }
 
+.notepad-retention {
+  margin: 0 0 8px;
+  color: #68798a;
+  font-size: 12px;
+}
+
 .notepad-toolbar {
   height: 46px;
   display: flex;

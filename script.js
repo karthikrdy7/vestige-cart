@@ -16,31 +16,84 @@ const stockName = document.getElementById("stockName");
 const stockImage = document.getElementById("stockImage");
 const stockGrid = document.getElementById("stockGrid");
 const stockEmpty = document.getElementById("stockEmpty");
+const notepadsStorageKey = "vestige-dynamic-bill-notepads";
+const legacyNotesStorageKey = "vestige-dynamic-bill-notes";
+const notepadsExpiryStorageKey = "vestige-dynamic-bill-notepads-expires-at";
+const notepadsRetentionMs = 30 * 24 * 60 * 60 * 1000;
+const maxTimeoutMs = 2_147_483_647;
 
 let stockItems = [];
 let notepads = [];
 let activeNotepadId = "";
 let saveTimer;
+let notepadsExpiryTimer;
 let cloudReady = false;
 
+function createDefaultNotepad(text = "") {
+  return {
+    id: crypto.randomUUID(),
+    title: "Notepad 1",
+    text
+  };
+}
+
+function clearExpiredNotepads() {
+  const storedExpiry = localStorage.getItem(notepadsExpiryStorageKey);
+  if (storedExpiry === null) return false;
+
+  const expiresAt = Number(storedExpiry);
+  if (!Number.isFinite(expiresAt)) {
+    localStorage.removeItem(notepadsExpiryStorageKey);
+    return false;
+  }
+  if (expiresAt > Date.now()) return false;
+
+  localStorage.removeItem(notepadsStorageKey);
+  localStorage.removeItem(legacyNotesStorageKey);
+  localStorage.removeItem(notepadsExpiryStorageKey);
+  return true;
+}
+
+function scheduleNotepadsExpiry() {
+  clearTimeout(notepadsExpiryTimer);
+  const storedExpiry = localStorage.getItem(notepadsExpiryStorageKey);
+  if (storedExpiry === null) return;
+
+  const expiresAt = Number(storedExpiry);
+  if (!Number.isFinite(expiresAt)) return;
+
+  notepadsExpiryTimer = setTimeout(() => {
+    if (clearExpiredNotepads()) {
+      notepads = [createDefaultNotepad()];
+      activeNotepadId = notepads[0].id;
+      saveNotepads();
+      renderNotepads();
+      return;
+    }
+    scheduleNotepadsExpiry();
+  }, Math.min(expiresAt - Date.now(), maxTimeoutMs));
+}
+
+const expiredNotepads = clearExpiredNotepads();
 try {
-  notepads = JSON.parse(localStorage.getItem("vestige-dynamic-bill-notepads")) || [];
+  notepads = JSON.parse(localStorage.getItem(notepadsStorageKey)) || [];
 } catch {
   notepads = [];
 }
 
 if (notepads.length === 0) {
-  notepads = [{
-    id: crypto.randomUUID(),
-    title: "Notepad 1",
-    text: localStorage.getItem("vestige-dynamic-bill-notes") || ""
-  }];
+  notepads = [createDefaultNotepad(
+    expiredNotepads ? "" : localStorage.getItem(legacyNotesStorageKey) || ""
+  )];
 }
 
 activeNotepadId = notepads[0].id;
 
 function saveNotepads() {
-  localStorage.setItem("vestige-dynamic-bill-notepads", JSON.stringify(notepads));
+  localStorage.setItem(notepadsStorageKey, JSON.stringify(notepads));
+  localStorage.removeItem(legacyNotesStorageKey);
+  localStorage.setItem(notepadsExpiryStorageKey, String(Date.now() + notepadsRetentionMs));
+  scheduleNotepadsExpiry();
   queueCloudSave();
 }
 
@@ -113,7 +166,6 @@ function renderNotepads() {
   notepadTitle.value = active.title;
   billNotes.value = active.text;
   deleteNotepad.disabled = notepads.length === 1;
-  saveNotepads();
 }
 
 billNotes.addEventListener("input", () => {
@@ -157,6 +209,11 @@ try {
   stockItems = JSON.parse(localStorage.getItem("vestige-extra-stock")) || [];
 } catch {
   stockItems = [];
+}
+if (localStorage.getItem(notepadsExpiryStorageKey)) {
+  scheduleNotepadsExpiry();
+} else {
+  saveNotepads();
 }
 renderNotepads();
 
