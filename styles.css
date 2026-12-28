@@ -625,6 +625,54 @@ button {
   flex-basis: 100%;
 }
 
+.stock-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stock-search {
+  position: relative;
+  width: min(360px, 100%);
+  display: block;
+}
+
+.stock-search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  fill: #8a97a5;
+  pointer-events: none;
+}
+
+.stock-search input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #dde3e8;
+  border-radius: 8px;
+  padding: 0 12px 0 40px;
+  color: #263445;
+  background: #fff;
+  outline: none;
+  font-size: 13px;
+}
+
+.stock-search input:focus {
+  border-color: #27ad64;
+  box-shadow: 0 0 0 3px rgba(39, 173, 100, 0.1);
+}
+
+.stock-search-count {
+  color: #8f9aaa;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .stock-placeholder {
   color: #8996a3;
   font-size: 11px;

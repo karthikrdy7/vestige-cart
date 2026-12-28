@@ -31,6 +31,8 @@ const stockImage = document.getElementById("stockImage");
 const stockMessage = document.getElementById("stockMessage");
 const stockGrid = document.getElementById("stockGrid");
 const stockEmpty = document.getElementById("stockEmpty");
+const stockSearch = document.getElementById("stockSearch");
+const stockSearchCount = document.getElementById("stockSearchCount");
 const invoiceForm = document.getElementById("invoiceForm");
 const invoiceDate = document.getElementById("invoiceDate");
 const customerName = document.getElementById("customerName");
@@ -607,9 +609,30 @@ function placeholderIcon() {
 
 function renderStockItems() {
   stockGrid.replaceChildren();
-  stockEmpty.classList.toggle("hidden", stockItems.length > 0);
 
-  stockItems.forEach((item) => {
+  const query = stockSearch.value.trim().toLocaleLowerCase();
+  const filteredItems = query
+    ? stockItems.filter((item) => item.name.toLocaleLowerCase().includes(query))
+    : stockItems;
+
+  stockEmpty.classList.toggle("hidden", filteredItems.length > 0);
+  stockSearchCount.textContent = query
+    ? `${filteredItems.length} of ${stockItems.length} items`
+    : `${stockItems.length} ${stockItems.length === 1 ? "item" : "items"}`;
+
+  if (filteredItems.length === 0) {
+    const emptyTitle = stockEmpty.querySelector("h3");
+    const emptyDescription = stockEmpty.querySelector("p");
+    if (query) {
+      emptyTitle.textContent = "No matching stock items";
+      emptyDescription.textContent = `No items match "${stockSearch.value.trim()}".`;
+    } else {
+      emptyTitle.textContent = "No stock items yet";
+      emptyDescription.textContent = "Add your first extra stock item above.";
+    }
+  }
+
+  filteredItems.forEach((item) => {
     const card = document.createElement("article");
     card.className = "stock-item";
 
@@ -893,6 +916,7 @@ bindInvoiceForm();
 stockForm.addEventListener("submit", (event) => {
   void addStockItem(event);
 });
+stockSearch.addEventListener("input", () => renderStockItems());
 
 if (!supabase) {
   loginSubmit.disabled = true;
