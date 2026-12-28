@@ -611,9 +611,10 @@ function renderStockItems() {
   stockGrid.replaceChildren();
 
   const query = stockSearch.value.trim().toLocaleLowerCase();
+  const sortedItems = [...stockItems].sort((first, second) => second.count - first.count);
   const filteredItems = query
-    ? stockItems.filter((item) => item.name.toLocaleLowerCase().includes(query))
-    : stockItems;
+    ? sortedItems.filter((item) => item.name.toLocaleLowerCase().includes(query))
+    : sortedItems;
 
   stockEmpty.classList.toggle("hidden", filteredItems.length > 0);
   stockSearchCount.textContent = query
