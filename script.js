@@ -10,6 +10,7 @@ const billNotes = document.getElementById("billNotes");
 const notepadTabs = document.getElementById("notepadTabs");
 const addNotepad = document.getElementById("addNotepad");
 const notepadTitle = document.getElementById("notepadTitle");
+const saveNotepadToComputer = document.getElementById("saveNotepadToComputer");
 const deleteNotepad = document.getElementById("deleteNotepad");
 const addStockForm = document.getElementById("addStockForm");
 const stockName = document.getElementById("stockName");
@@ -180,6 +181,22 @@ notepadTitle.addEventListener("input", () => {
 
   const activeTab = notepadTabs.querySelector(".notepad-tab.active");
   if (activeTab) activeTab.textContent = active.title;
+});
+
+saveNotepadToComputer.addEventListener("click", () => {
+  const active = getActiveNotepad();
+  const filename = active.title
+    .trim()
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_")
+    .replace(/[. ]+$/g, "") || "Notepad";
+  const downloadUrl = URL.createObjectURL(
+    new Blob([active.text], { type: "text/plain;charset=utf-8" })
+  );
+  const downloadLink = document.createElement("a");
+  downloadLink.href = downloadUrl;
+  downloadLink.download = `${filename}.txt`;
+  downloadLink.click();
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
 });
 
 addNotepad.addEventListener("click", () => {

@@ -417,7 +417,8 @@ button {
 }
 
 .notepad-title {
-  min-width: 160px;
+  min-width: 0;
+  flex: 1;
   height: 32px;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -434,17 +435,27 @@ button {
   background: #fff;
 }
 
+.download-notepad,
 .delete-notepad {
   height: 32px;
-  margin-left: auto;
   border: 1px solid #e8cfd0;
   border-radius: 6px;
   padding: 0 10px;
-  color: #a94b50;
   background: #fff;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.download-notepad {
+  margin-left: auto;
+  border-color: #cde8d7;
+  color: #1f9957;
+}
+
+.delete-notepad {
+  color: #a94b50;
 }
 
 .delete-notepad:disabled {
