@@ -396,8 +396,8 @@ function addInvoiceLine(item = {}) {
   const quantityInput = document.createElement("input");
   quantityInput.className = "invoice-item-quantity";
   quantityInput.type = "number";
-  quantityInput.min = "0.001";
-  quantityInput.step = "0.001";
+  quantityInput.min = "1";
+  quantityInput.step = "1";
   quantityInput.value = String(item.quantity ?? 1);
   quantityInput.required = true;
 
