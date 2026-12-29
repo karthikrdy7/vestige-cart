@@ -405,7 +405,7 @@ function addInvoiceLine(item = {}) {
   priceInput.className = "invoice-item-price";
   priceInput.type = "number";
   priceInput.min = "0";
-  priceInput.step = "0.01";
+  priceInput.step = "1";
   priceInput.value = String(item.unit_price ?? 0);
   priceInput.required = true;
 
