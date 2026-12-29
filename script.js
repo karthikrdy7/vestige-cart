@@ -29,6 +29,12 @@ const stockName = document.getElementById("stockName");
 const stockPrice = document.getElementById("stockPrice");
 const stockImage = document.getElementById("stockImage");
 const stockMessage = document.getElementById("stockMessage");
+const stockCategory = document.getElementById("stockCategory");
+const stockCategoryNav = document.getElementById("stockCategoryNav");
+const stockCategoryForm = document.getElementById("stockCategoryForm");
+const stockCategoryName = document.getElementById("stockCategoryName");
+const stockCategoryMessage = document.getElementById("stockCategoryMessage");
+const cancelStockCategory = document.getElementById("cancelStockCategory");
 const stockGrid = document.getElementById("stockGrid");
 const stockEmpty = document.getElementById("stockEmpty");
 const stockSearch = document.getElementById("stockSearch");
@@ -55,6 +61,19 @@ const notepadTitle = document.getElementById("notepadTitle");
 const saveNotepadToComputer = document.getElementById("saveNotepadToComputer");
 const deleteNotepad = document.getElementById("deleteNotepad");
 const stockItemsStorageBucket = "product-images";
+const defaultStockCategories = [
+  "Health",
+  "Nutrition",
+  "Hair Care",
+  "Skin & Body Care",
+  "Oral Care",
+  "Home Care",
+  "Agriculture",
+  "Makeup",
+  "Personal Hygiene",
+  "Apparel",
+  "Electronics"
+];
 const notepadsStorageKey = "vestige-dynamic-bill-notepads";
 const legacyNotesStorageKey = "vestige-dynamic-bill-notes";
 const notepadsExpiryStorageKey = "vestige-dynamic-bill-notepads-expires-at";
@@ -63,6 +82,8 @@ const maxTimeoutMs = 2_147_483_647;
 
 let currentUser = null;
 let stockItems = [];
+let stockCategories = [];
+let selectedStockCategory = "All";
 let invoices = [];
 let notepads = [];
 let activeNotepadId = "";
@@ -607,19 +628,78 @@ function placeholderIcon() {
   return icon;
 }
 
+function availableStockCategories() {
+  const seen = new Set(defaultStockCategories.map((category) => category.toLocaleLowerCase()));
+  const customCategories = stockCategories.filter((category) => {
+    const key = category.toLocaleLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  stockItems.forEach((item) => {
+    const category = item.category.trim();
+    const key = category.toLocaleLowerCase();
+    if (category && !seen.has(key)) {
+      seen.add(key);
+      customCategories.push(category);
+    }
+  });
+  return [...defaultStockCategories, ...customCategories];
+}
+
+function refreshStockCategoryControls() {
+  const categories = availableStockCategories();
+  const currentValue = stockCategory.value;
+  stockCategory.replaceChildren(new Option("Choose a category", ""));
+  stockCategory.options[0].disabled = true;
+  categories.forEach((category) => stockCategory.add(new Option(category, category)));
+  stockCategory.value = categories.includes(currentValue) ? currentValue : "";
+
+  stockCategoryNav.replaceChildren();
+  const categoryFilters = ["Most used", ...categories, "Uncategorized", "All"];
+  categoryFilters.forEach((category) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stock-category-tab";
+    button.textContent = category;
+    button.setAttribute("aria-pressed", String(selectedStockCategory === category));
+    button.addEventListener("click", () => {
+      selectedStockCategory = category;
+      renderStockItems();
+    });
+    stockCategoryNav.appendChild(button);
+  });
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "stock-category-add";
+  addButton.textContent = "+ Add category";
+  addButton.addEventListener("click", () => {
+    stockCategoryForm.hidden = false;
+    stockCategoryName.focus();
+  });
+  stockCategoryNav.appendChild(addButton);
+}
+
 function renderStockItems() {
   stockGrid.replaceChildren();
 
   const query = stockSearch.value.trim().toLocaleLowerCase();
   const sortedItems = [...stockItems].sort((first, second) => second.count - first.count);
+  const categoryItems = selectedStockCategory === "Most used"
+    ? sortedItems.filter((item) => item.count > 1)
+    : selectedStockCategory === "All"
+      ? sortedItems
+      : selectedStockCategory === "Uncategorized"
+        ? sortedItems.filter((item) => !item.category)
+        : sortedItems.filter((item) => item.category === selectedStockCategory);
   const filteredItems = query
-    ? sortedItems.filter((item) => item.name.toLocaleLowerCase().includes(query))
-    : sortedItems;
+    ? categoryItems.filter((item) => item.name.toLocaleLowerCase().includes(query))
+    : categoryItems;
 
   stockEmpty.classList.toggle("hidden", filteredItems.length > 0);
   stockSearchCount.textContent = query
-    ? `${filteredItems.length} of ${stockItems.length} items`
-    : `${stockItems.length} ${stockItems.length === 1 ? "item" : "items"}`;
+    ? `${filteredItems.length} of ${categoryItems.length} items`
+    : `${categoryItems.length} ${categoryItems.length === 1 ? "item" : "items"}`;
 
   if (filteredItems.length === 0) {
     const emptyTitle = stockEmpty.querySelector("h3");
@@ -627,12 +707,20 @@ function renderStockItems() {
     if (query) {
       emptyTitle.textContent = "No matching stock items";
       emptyDescription.textContent = `No items match "${stockSearch.value.trim()}".`;
+    } else if (selectedStockCategory === "Most used") {
+      emptyTitle.textContent = "No most used items yet";
+      emptyDescription.textContent = "Items appear here when their quantity is greater than 1.";
     } else {
-      emptyTitle.textContent = "No stock items yet";
-      emptyDescription.textContent = "Add your first extra stock item above.";
+      emptyTitle.textContent = selectedStockCategory === "All"
+        ? "No stock items yet"
+        : `No items in ${selectedStockCategory}`;
+      emptyDescription.textContent = selectedStockCategory === "All"
+        ? "Add your first extra stock item above."
+        : "Choose another category or add an item to this category.";
     }
   }
 
+  refreshStockCategoryControls();
   filteredItems.forEach((item) => {
     const card = document.createElement("article");
     card.className = "stock-item";
@@ -667,6 +755,18 @@ function renderStockItems() {
     price.className = "stock-unit-price";
     price.textContent = formatCurrency(item.unit_price);
 
+    const categorySelect = document.createElement("select");
+    categorySelect.className = "stock-item-category";
+    categorySelect.setAttribute("aria-label", `Category for ${item.name}`);
+    categorySelect.add(new Option("Uncategorized", ""));
+    availableStockCategories().forEach((category) => {
+      categorySelect.add(new Option(category, category));
+    });
+    categorySelect.value = item.category;
+    categorySelect.addEventListener("change", () => {
+      void changeStockCategory(item, categorySelect.value);
+    });
+
     const counter = document.createElement("div");
     counter.className = "stock-counter";
     const decrement = document.createElement("button");
@@ -693,10 +793,13 @@ function renderStockItems() {
     });
 
     counter.append(decrement, count, increment);
-    card.append(removeButton, image, name, price, counter);
+    card.append(removeButton, image, name, categorySelect, price, counter);
     stockGrid.appendChild(card);
   });
 
+  stockCategoryNav.querySelectorAll(".stock-category-tab").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.textContent === selectedStockCategory));
+  });
   const statValues = document.querySelectorAll(".stat-value");
   if (statValues[1]) statValues[1].textContent = String(stockItems.length);
   refreshInvoiceProductOptions();
@@ -705,7 +808,7 @@ function renderStockItems() {
 async function loadStockItems() {
   const { data, error } = await supabase
     .from("products")
-    .select("id, name, image_path, quantity, unit_price, created_at")
+    .select("id, name, image_path, quantity, unit_price, category, created_at")
     .order("created_at", { ascending: false });
   if (error) throw error;
 
@@ -723,10 +826,21 @@ async function loadStockItems() {
       name: item.name,
       count: item.quantity,
       unit_price: item.unit_price,
+      category: item.category || "",
       imagePath: item.image_path,
       imageUrl
     };
   }));
+  renderStockItems();
+}
+
+async function loadStockCategories() {
+  const { data, error } = await supabase
+    .from("stock_categories")
+    .select("name")
+    .order("name");
+  if (error) throw error;
+  stockCategories = (data || []).map((category) => category.name);
   renderStockItems();
 }
 
@@ -742,6 +856,53 @@ async function changeStockCount(item, count) {
 
   item.count = count;
   renderStockItems();
+}
+
+async function changeStockCategory(item, category) {
+  const { error } = await supabase
+    .from("products")
+    .update({ category: category || null })
+    .eq("id", item.id);
+  if (error) {
+    setMessage(appMessage, `Could not update ${item.name}'s category: ${error.message}`);
+    renderStockItems();
+    return;
+  }
+  item.category = category;
+  renderStockItems();
+}
+
+async function addStockCategory(event) {
+  event.preventDefault();
+  const name = stockCategoryName.value.trim();
+  if (!name) return;
+  if ([...defaultStockCategories, ...stockCategories].some((category) =>
+    category.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+    setMessage(stockCategoryMessage, "That category already exists.");
+    return;
+  }
+
+  const submitButton = stockCategoryForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  try {
+    const { error } = await supabase.from("stock_categories").insert({
+      user_id: currentUser.id,
+      name
+    });
+    if (error) throw error;
+    stockCategories.push(name);
+    stockCategoryName.value = "";
+    stockCategoryForm.hidden = true;
+    setMessage(stockCategoryMessage, "");
+    refreshStockCategoryControls();
+    stockCategory.value = name;
+    selectedStockCategory = name;
+    renderStockItems();
+  } catch (error) {
+    setMessage(stockCategoryMessage, `Could not add category: ${displayError(error)}`);
+  } finally {
+    submitButton.disabled = false;
+  }
 }
 
 async function deleteStockItem(item) {
@@ -770,10 +931,15 @@ async function deleteStockItem(item) {
 async function addStockItem(event) {
   event.preventDefault();
   const name = stockName.value.trim();
+  const category = stockCategory.value;
   const unitPrice = Number(stockPrice.value);
   const imageFile = stockImage.files[0];
   const submitButton = stockForm.querySelector('button[type="submit"]');
   if (!name) return;
+  if (!category) {
+    setMessage(stockMessage, "Choose a category for this item.");
+    return;
+  }
   if (!Number.isFinite(unitPrice) || unitPrice < 0) {
     setMessage(stockMessage, "Unit price must be zero or greater.");
     return;
@@ -804,6 +970,7 @@ async function addStockItem(event) {
     const { error: insertError } = await supabase.from("products").insert({
       name,
       image_path: imagePath,
+      category,
       unit_price: unitPrice,
       quantity: 0
     });
@@ -832,7 +999,7 @@ async function addStockItem(event) {
 
 async function loadAppData() {
   setMessage(appMessage, "");
-  const results = await Promise.allSettled([loadStockItems(), loadInvoices()]);
+  const results = await Promise.allSettled([loadStockItems(), loadStockCategories(), loadInvoices()]);
   const errors = results
     .filter((result) => result.status === "rejected")
     .map((result) => displayError(result.reason));
@@ -851,7 +1018,10 @@ async function handleSession(session) {
 
   if (!currentUser) {
     stockItems = [];
+    stockCategories = [];
+    selectedStockCategory = "All";
     invoices = [];
+    renderStockItems();
     return;
   }
 
@@ -916,6 +1086,14 @@ bindNotepad();
 bindInvoiceForm();
 stockForm.addEventListener("submit", (event) => {
   void addStockItem(event);
+});
+stockCategoryForm.addEventListener("submit", (event) => {
+  void addStockCategory(event);
+});
+cancelStockCategory.addEventListener("click", () => {
+  stockCategoryForm.reset();
+  stockCategoryForm.hidden = true;
+  setMessage(stockCategoryMessage, "");
 });
 stockSearch.addEventListener("input", () => renderStockItems());
 

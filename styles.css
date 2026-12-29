@@ -581,8 +581,20 @@ button {
   font-size: 13px;
 }
 
+.stock-category-field select {
+  width: 170px;
+  height: 38px;
+  border: 1px solid #dde3e8;
+  border-radius: 7px;
+  padding: 0 9px;
+  color: #263445;
+  background: #fff;
+  font-size: 12px;
+}
+
 .stock-name-field input:focus,
-.stock-image-field input:focus {
+.stock-image-field input:focus,
+.stock-category-field select:focus {
   border-color: #27ad64;
   box-shadow: 0 0 0 3px rgba(39, 173, 100, 0.1);
 }
@@ -622,6 +634,98 @@ button {
 }
 
 .add-stock-form .form-message {
+  flex-basis: 100%;
+}
+
+.stock-category-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 2px 0 6px;
+  overflow-x: auto;
+}
+
+.stock-category-tab,
+.stock-category-add {
+  min-height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid #dde3e8;
+  border-radius: 18px;
+  padding: 0 14px;
+  color: #536273;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stock-category-tab:hover,
+.stock-category-add:hover {
+  border-color: #27ad64;
+  color: #16884c;
+}
+
+.stock-category-tab[aria-pressed="true"] {
+  border-color: #27ad64;
+  color: #fff;
+  background: #27ad64;
+}
+
+.stock-category-add {
+  border-style: dashed;
+  color: #16884c;
+}
+
+.stock-category-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid #e8ecf1;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.stock-category-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #68798a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.stock-category-form input {
+  width: min(280px, 60vw);
+  height: 36px;
+  border: 1px solid #dde3e8;
+  border-radius: 7px;
+  padding: 0 10px;
+  color: #263445;
+}
+
+.stock-category-form button {
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 13px;
+  color: #fff;
+  background: #27ad64;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-category-form .secondary-button {
+  border: 1px solid #dde3e8;
+  color: #536273;
+  background: #fff;
+}
+
+.stock-category-form .form-message {
   flex-basis: 100%;
 }
 
@@ -732,6 +836,18 @@ button {
   margin: 0 0 8px;
   color: #68798a;
   font-size: 12px;
+}
+
+.stock-item-category {
+  width: 100%;
+  height: 32px;
+  margin-bottom: 8px;
+  border: 1px solid #e3e8ec;
+  border-radius: 6px;
+  padding: 0 7px;
+  color: #536273;
+  background: #fff;
+  font-size: 11px;
 }
 
 .stock-counter {
@@ -899,9 +1015,11 @@ button {
 
   .stock-name-field,
   .stock-price-field,
+  .stock-category-field,
   .stock-image-field,
   .stock-name-field input,
   .stock-price-field input,
+  .stock-category-field select,
   .stock-image-field input {
     width: 100%;
     min-width: 0;

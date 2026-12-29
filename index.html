@@ -207,6 +207,12 @@
                 <span>Unit price</span>
                 <input id="stockPrice" type="number" min="0" step="0.01" value="0" />
               </label>
+              <label class="stock-category-field">
+                <span>Category</span>
+                <select id="stockCategory" required>
+                  <option value="" selected disabled>Choose a category</option>
+                </select>
+              </label>
               <label class="stock-image-field">
                 <span>Item image</span>
                 <input id="stockImage" type="file" accept="image/*" />
@@ -215,6 +221,17 @@
               <p id="stockMessage" class="form-message" role="status" aria-live="polite"></p>
             </form>
           </section>
+
+          <nav id="stockCategoryNav" class="stock-category-nav" aria-label="Extra stock categories"></nav>
+          <form id="stockCategoryForm" class="stock-category-form" hidden>
+            <label>
+              <span>New category name</span>
+              <input id="stockCategoryName" type="text" maxlength="60" required />
+            </label>
+            <button type="submit">Add category</button>
+            <button id="cancelStockCategory" class="secondary-button" type="button">Cancel</button>
+            <p id="stockCategoryMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
 
           <div class="stock-toolbar">
             <label class="stock-search">
