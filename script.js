@@ -628,6 +628,19 @@ function placeholderIcon() {
   return icon;
 }
 
+function renderStockImage(container, item) {
+  if (!item.imageUrl) {
+    container.replaceChildren(placeholderIcon());
+    return;
+  }
+
+  const image = document.createElement("img");
+  image.src = item.imageUrl;
+  image.alt = item.name;
+  image.addEventListener("error", () => container.replaceChildren(placeholderIcon()));
+  container.replaceChildren(image);
+}
+
 function availableStockCategories() {
   const seen = new Set(defaultStockCategories.map((category) => category.toLocaleLowerCase()));
   const customCategories = stockCategories.filter((category) => {
@@ -686,7 +699,7 @@ function renderStockItems() {
   const query = stockSearch.value.trim().toLocaleLowerCase();
   const sortedItems = [...stockItems].sort((first, second) => second.count - first.count);
   const categoryItems = selectedStockCategory === "Most used"
-    ? sortedItems.filter((item) => item.count > 1)
+    ? sortedItems.filter((item) => item.count > 0)
     : selectedStockCategory === "All"
       ? sortedItems
       : selectedStockCategory === "Uncategorized"
@@ -709,7 +722,7 @@ function renderStockItems() {
       emptyDescription.textContent = `No items match "${stockSearch.value.trim()}".`;
     } else if (selectedStockCategory === "Most used") {
       emptyTitle.textContent = "No most used items yet";
-      emptyDescription.textContent = "Items appear here when their quantity is greater than 1.";
+      emptyDescription.textContent = "Items appear here when their quantity is at least 1.";
     } else {
       emptyTitle.textContent = selectedStockCategory === "All"
         ? "No stock items yet"
@@ -736,15 +749,8 @@ function renderStockItems() {
 
     const image = document.createElement("div");
     image.className = "stock-item-image";
-    if (item.imageUrl) {
-      const imageElement = document.createElement("img");
-      imageElement.src = item.imageUrl;
-      imageElement.alt = item.name;
-      imageElement.addEventListener("error", () => image.replaceChildren(placeholderIcon()));
-      image.appendChild(imageElement);
-    } else {
-      image.appendChild(placeholderIcon());
-    }
+    image.dataset.stockImageId = item.id;
+    renderStockImage(image, item);
 
     const name = document.createElement("h3");
     name.className = "stock-item-name";
@@ -774,7 +780,7 @@ function renderStockItems() {
     decrement.type = "button";
     decrement.textContent = "−";
     decrement.setAttribute("aria-label", `Decrease ${item.name}`);
-    decrement.disabled = item.count === 0;
+    decrement.disabled = item.count === 0 || item.isUpdatingCount;
     decrement.addEventListener("click", () => {
       void changeStockCount(item, Math.max(0, item.count - 1));
     });
@@ -788,6 +794,7 @@ function renderStockItems() {
     increment.type = "button";
     increment.textContent = "+";
     increment.setAttribute("aria-label", `Increase ${item.name}`);
+    increment.disabled = item.isUpdatingCount;
     increment.addEventListener("click", () => {
       void changeStockCount(item, item.count + 1);
     });
@@ -812,26 +819,36 @@ async function loadStockItems() {
     .order("created_at", { ascending: false });
   if (error) throw error;
 
-  stockItems = await Promise.all((data || []).map(async (item) => {
-    let imageUrl = "";
-    if (item.image_path) {
-      const { data: signedImage, error: imageError } = await supabase.storage
-        .from(stockItemsStorageBucket)
-        .createSignedUrl(item.image_path, 3600);
-      if (imageError) throw new Error(`Could not access image for ${item.name}: ${imageError.message}`);
-      imageUrl = signedImage.signedUrl;
-    }
-    return {
-      id: item.id,
-      name: item.name,
-      count: item.quantity,
-      unit_price: item.unit_price,
-      category: item.category || "",
-      imagePath: item.image_path,
-      imageUrl
-    };
+  stockItems = (data || []).map((item) => ({
+    id: item.id,
+    name: item.name,
+    count: item.quantity,
+    unit_price: item.unit_price,
+    category: item.category || "",
+    imagePath: item.image_path,
+    imageUrl: ""
   }));
   renderStockItems();
+
+  const itemsWithImages = stockItems.filter((item) => item.imagePath);
+  if (itemsWithImages.length === 0) return;
+
+  const { data: signedImages, error: imageError } = await supabase.storage
+    .from(stockItemsStorageBucket)
+    .createSignedUrls(itemsWithImages.map((item) => item.imagePath), 3600);
+  if (imageError) {
+    setMessage(appMessage, `Items loaded, but product images could not be loaded: ${imageError.message}`);
+    return;
+  }
+
+  const signedUrls = new Map(
+    (signedImages || []).map((image) => [image.path, image.signedUrl])
+  );
+  itemsWithImages.forEach((item) => {
+    item.imageUrl = signedUrls.get(item.imagePath) || "";
+    const imageContainer = stockGrid.querySelector(`[data-stock-image-id="${CSS.escape(item.id)}"]`);
+    if (imageContainer) renderStockImage(imageContainer, item);
+  });
 }
 
 async function loadStockCategories() {
@@ -845,17 +862,26 @@ async function loadStockCategories() {
 }
 
 async function changeStockCount(item, count) {
-  const { error } = await supabase
-    .from("products")
-    .update({ quantity: count })
-    .eq("id", item.id);
-  if (error) {
-    setMessage(appMessage, `Could not update ${item.name}: ${error.message}`);
-    return;
-  }
+  if (item.isUpdatingCount) return;
 
+  const previousCount = item.count;
   item.count = count;
+  item.isUpdatingCount = true;
   renderStockItems();
+
+  try {
+    const { error } = await supabase
+      .from("products")
+      .update({ quantity: count })
+      .eq("id", item.id);
+    if (error) throw error;
+  } catch (error) {
+    item.count = previousCount;
+    setMessage(appMessage, `Could not update ${item.name}: ${displayError(error)}`);
+  } finally {
+    item.isUpdatingCount = false;
+    renderStockItems();
+  }
 }
 
 async function changeStockCategory(item, category) {
